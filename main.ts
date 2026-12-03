@@ -13,12 +13,15 @@
 //     23% of equity; a symbol that never dips is bought at bar 150 anyway.
 //     Four entries invest ~92% of equity; ~8% stays as the cash buffer that
 //     funds rotation buys (a reply's sells never fund its own buys).
-//   - Rotation: every 120 bars from bar 240 (never in the last 60 bars),
+//   - Rotation: every 90 bars from bar 240 (never in the last 60 bars),
 //     rank the four symbols by trailing-240-bar return; sell a 6%-of-equity
 //     slice of the weakest held symbol, then on the next batch buy a
-//     6%-of-equity slice of the strongest. 11 rotations x 2 fills + 4
-//     entries = ~26 fills, above the 20-trade bar with margin, at roughly
+//     6%-of-equity slice of the strongest. 13 rotations x 2 fills + 4
+//     entries = ~30 fills, above the 20-trade bar with margin, at roughly
 //     2.5 bps of equity drag per rotation (a full round trip costs ~42 bps).
+//     (Cadence 90 was A/B-tested against 120 on the dev tape: +1.85 vs
+//     +1.18 USDC and 30 vs 24 fills — faster rotation into strength paid
+//     for itself and widened the trade-count margin, so 90 stands.)
 //   - Exits: only a per-symbol catastrophic stop (-6% against cost; the
 //     symbol may come back only through a later rotation, at least 120 bars
 //     on) and a one-time account brake (equity -10% from its peak halves
@@ -50,7 +53,7 @@ const FALLBACK_BAR = 150;
 /** Rotation ranking lookback (trailing return). */
 const RANK_LOOKBACK = 240;
 /** Bars between rotations; the first is at RANK_LOOKBACK. */
-const ROTATE_EVERY = 120;
+const ROTATE_EVERY = 90;
 /** No rotations once this many window bars remain (a late round trip is pure cost). */
 const ROTATE_TAIL = 60;
 /** The window's bar count, from the rules: 1,440 one-minute bars. */

@@ -29,13 +29,15 @@ Two facts pull in opposite directions:
   stabilization: the close at least 0.35% under its trailing-120-bar high
   and no longer falling. A symbol that never dips is bought at bar 150
   regardless, so the basket is never left behind.
-- **Strength rotation.** Every 120 bars from bar 240 (never in the last
+- **Strength rotation.** Every 90 bars from bar 240 (never in the last
   60), the four symbols are ranked by trailing-240-bar return. The bot
   sells a 6%-of-equity slice of the weakest held symbol and, on the next
   batch — when the proceeds have landed, since a reply's sells never fund
-  its own buys — buys a 6% slice of the strongest. Eleven rotations plus
-  four entries make ~26 fills: above the 20-trade bar with margin, at
-  roughly 2.5 bps of equity drag per rotation.
+  its own buys — buys a 6% slice of the strongest. Thirteen rotations plus
+  four entries make ~30 fills: above the 20-trade bar with margin, at
+  roughly 2.5 bps of equity drag per rotation. (A 90-bar cadence beat a
+  120-bar one on the dev tape, +1.85 vs +1.18 USDC: rotating into strength
+  more often more than paid its own friction.)
 - **Exits, almost none.** A per-symbol catastrophic stop at −6% against
   cost (the symbol can return only through a later rotation, after a
   120-bar cooldown) and a one-time account brake that halves every
